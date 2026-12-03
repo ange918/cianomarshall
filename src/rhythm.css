@@ -1,0 +1,201 @@
+/* Espacement du site, grille de 8px. Chargé en dernier pour passer
+   devant les utilitaires Tailwind (en couche) et le reset `* { margin: 0 }`. */
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 80px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --space-section: clamp(96px, 12vw, 160px);
+  --space-section-sm: clamp(72px, 10vw, 96px);
+  --measure: 65ch;
+}
+
+#contenu section:not(.home-hero):not(.page-hero) {
+  padding-block: var(--space-section-sm);
+}
+
+#contenu .page-hero {
+  padding-top: clamp(128px, 16vh, 176px);
+  padding-bottom: clamp(72px, 10vw, 120px);
+}
+
+@media (min-width: 1024px) {
+  #contenu section:not(.home-hero):not(.page-hero) {
+    padding-block: var(--space-section);
+  }
+}
+
+#contenu p {
+  line-height: 1.6;
+}
+
+#contenu .leading-relaxed,
+#contenu .page-hero p {
+  max-width: var(--measure);
+}
+
+#contenu .page-hero p,
+#contenu .text-center > p,
+#contenu .text-center p {
+  margin-inline: auto;
+}
+
+#contenu .page-hero h1 {
+  margin-top: var(--space-4);
+}
+
+#contenu .page-hero p {
+  margin-top: var(--space-4);
+}
+
+#contenu section:not(.home-hero):not(.page-hero) :is(h2, h3) + p {
+  margin-top: var(--space-3);
+}
+
+#contenu section:not(.home-hero):not(.page-hero) :is(h2, h3, p) + :is(div, ul, ol) {
+  margin-top: var(--space-6);
+}
+
+#contenu .grid {
+  gap: clamp(32px, 3vw, 48px);
+}
+
+#contenu .flex.flex-wrap {
+  gap: var(--space-2) var(--space-4);
+}
+
+#contenu .p-6,
+#contenu .p-8,
+#contenu .p-10 {
+  padding: clamp(32px, 3vw, 48px);
+}
+
+#contenu form:not(.sm\:flex-row) {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2vw, 32px);
+}
+
+#contenu ul:not(.flex) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+#contenu .home-hero .home-hero__actions {
+  gap: var(--space-4);
+}
+
+#contenu .home-hero .home-hero__tags {
+  gap: var(--space-2) var(--space-4);
+}
+
+#contenu .home-hero__theme {
+  line-height: 1.2;
+}
+
+#contenu .home-hero__title {
+  line-height: 0.98;
+}
+
+@media (max-width: 639px) {
+  #contenu .home-hero .home-hero__actions {
+    gap: var(--space-2);
+  }
+
+  #contenu .home-hero .home-hero__tags {
+    gap: var(--space-4);
+  }
+}
+
+.site-footer {
+  padding-top: var(--space-section-sm);
+  padding-bottom: var(--space-6);
+}
+
+.site-footer .grid {
+  gap: var(--space-6);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.site-footer .font-display + p,
+.site-footer .mt-4,
+.site-footer .mt-6,
+.site-footer .mt-12 {
+  margin-top: var(--space-4);
+}
+
+.site-footer .border-t {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+}
+
+.footer {
+  padding-top: var(--space-section-sm);
+}
+
+.footer__inner {
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+
+.footer__nav,
+.footer__contact {
+  gap: var(--space-3);
+}
+
+.footer__col-title,
+.footer__tagline,
+.acc-kicker,
+.acc-hero__crumbs,
+.note,
+.label-xs,
+.form-progress,
+.fs__hint,
+.dons__word {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.acc-hero {
+  padding: clamp(128px, 14vh, 160px) 0 var(--space-section-sm);
+}
+
+.acc-layout {
+  gap: var(--space-6);
+  padding-block: var(--space-section-sm) var(--space-9);
+}
+
+.acc-box,
+.fs {
+  padding: var(--space-5) var(--space-4);
+}
+
+.fgrid {
+  gap: var(--space-3) var(--space-4);
+}
+
+.acc-aside,
+.acc-list {
+  gap: var(--space-3);
+}
+
+.dons__lead {
+  gap: var(--space-2);
+}
+
+.dons__main {
+  gap: clamp(16px, 2.4vh, 24px);
+}
