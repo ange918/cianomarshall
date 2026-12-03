@@ -1,4 +1,4 @@
-import { CONTACT, EVENT, PARTNERS } from './content'
+import { CONTACT, EVENT, PARTNERS } from './content.js'
 import type {
   Category,
   Conference,
@@ -8,7 +8,7 @@ import type {
   PublicBootstrapData,
   SiteSettings,
   TicketPass,
-} from '../types/platform'
+} from '../types/platform.js'
 
 const EDITION_ID = 1
 

@@ -41,6 +41,17 @@ export function resolveApiPath(url: string | undefined, query: Record<string, un
     if (text && !search.has(key)) search.set(key, text)
   }
   let path = parsed.pathname
+  const slug = source.slug
+  const slugParts = (Array.isArray(slug) ? slug : slug == null ? [] : [slug])
+    .flatMap((part) => String(part).split('/'))
+    .map((part) => queryValue(part))
+    .filter(Boolean)
+  if (
+    slugParts.length &&
+    (path === '/' || path === '/api' || /\[\.\.\.slug\]|%5B\.\.\.slug%5D/i.test(path))
+  ) {
+    path = `/api/${slugParts.map((part) => encodeURIComponent(part)).join('/')}`
+  }
   const id = queryValue(source.id) || search.get('id') || ''
   if (/^\/api\/votes\/status\/?$/.test(path)) {
     const voteId = queryValue(source.id) || search.get('id') || ''

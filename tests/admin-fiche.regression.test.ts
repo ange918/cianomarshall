@@ -236,6 +236,15 @@ test('le chemin API retrouve l’id quand Vercel ne le met que dans la query', (
   assert.equal(resolveApiPath('/api/accreditations', undefined).path, '/api/accreditations')
   assert.equal(resolveApiPath('/api/accreditations/export', { id: 'abc' }).path, '/api/accreditations/export')
   assert.equal(resolveApiPath('/api/accreditations/export?statut=nouvelle', undefined).path, '/api/accreditations/export')
+  assert.equal(
+    resolveApiPath('/', { slug: ['public', 'bootstrap'], editionId: '1' }).path,
+    '/api/public/bootstrap',
+  )
+  assert.equal(
+    resolveApiPath('/?editionId=1', { slug: 'votes/status/AFA26-VOTE-0001' }).path,
+    '/api/votes/status/AFA26-VOTE-0001',
+  )
+  assert.equal(resolveApiPath('/', { slug: ['public', 'bootstrap'], editionId: '1' }).query.get('editionId'), '1')
 })
 
 test('la recherche serveur passe par le même rapprochement id / référence', () => {
