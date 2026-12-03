@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { Sparkles } from 'lucide-react'
 
@@ -108,14 +108,54 @@ export function Reveal({
   className?: string
   delay?: number
 }) {
+  const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const [shown, setShown] = useState(false)
+
+  useLayoutEffect(() => {
+    if (reduce) {
+      setShown(true)
+      return
+    }
+    const el = ref.current
+    if (!el) return
+    let finished = false
+    const show = () => {
+      if (finished) return
+      finished = true
+      setShown(true)
+    }
+    const near = () => {
+      const box = el.getBoundingClientRect()
+      const height = window.innerHeight || 1
+      return box.top < height + 240 && box.bottom > -240
+    }
+    if (near()) show()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) show()
+      },
+      { threshold: 0, rootMargin: '240px 0px' },
+    )
+    observer.observe(el)
+    window.addEventListener('scroll', nearAndShow, { passive: true })
+    window.addEventListener('resize', nearAndShow)
+    function nearAndShow() {
+      if (near()) show()
+    }
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', nearAndShow)
+      window.removeEventListener('resize', nearAndShow)
+    }
+  }, [reduce])
 
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
-      transition={reduce ? { duration: 0 } : { duration: 0.55, delay, ease: REVEAL_EASE }}
+      ref={ref}
+      initial={false}
+      animate={reduce || shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      transition={reduce || !shown ? { duration: 0 } : { duration: 0.55, delay, ease: REVEAL_EASE }}
       className={className}
     >
       {children}

@@ -761,18 +761,18 @@ export function VotePage() {
       <section className="bg-[#F5F2EA] py-16 text-[#080808]">
         <div className="wrap">
           {/* Search & Category Filter */}
-          <div className="mb-10 grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="relative lg:col-span-5">
-              <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#5A554C]" />
+          <div className="mb-8 flex flex-col">
+            <div className="search-field">
+              <Search className="text-[#5A554C]" aria-hidden="true" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Rechercher un nominé ou un pays..."
-                className="w-full rounded-full border border-black/15 bg-[#FCFBF8] py-3 pr-5 pl-11 text-sm text-[#080808]"
+                className="w-full rounded-full border border-black/15 bg-[#FCFBF8] py-3 pr-5 text-sm text-[#080808]"
               />
             </div>
-            <div className="flex flex-wrap gap-2 lg:col-span-7 lg:justify-end">
+            <div className="chip-row">
               <button
                 type="button"
                 onClick={() => setCatFilter('all')}

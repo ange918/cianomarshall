@@ -12,8 +12,8 @@
   --space-9: 96px;
   --space-10: 128px;
   --space-11: 160px;
-  --space-section: clamp(96px, 12vw, 160px);
-  --space-section-sm: clamp(72px, 10vw, 96px);
+  --space-section: clamp(80px, 7vw, 112px);
+  --space-section-sm: clamp(64px, 8vw, 80px);
   --measure: 65ch;
 }
 
@@ -59,8 +59,43 @@
   margin-top: var(--space-3);
 }
 
-#contenu section:not(.home-hero):not(.page-hero) :is(h2, h3, p) + :is(div, ul, ol) {
-  margin-top: var(--space-6);
+#contenu section:not(.home-hero):not(.page-hero) .wrap > * + * {
+  margin-top: var(--space-4);
+}
+
+#contenu .search-field {
+  position: relative;
+}
+
+#contenu .search-field > svg {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+#contenu .search-field input {
+  padding-left: 44px;
+}
+
+#contenu .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 800px) {
+  #contenu .chip-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+  }
 }
 
 #contenu .grid {
