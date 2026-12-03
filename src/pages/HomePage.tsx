@@ -40,7 +40,7 @@ export function HomePage() {
 
   return (
     <div>
-      <section className="home-hero relative flex min-h-[100svh] items-center overflow-hidden bg-[#080808] pt-28 pb-32 text-center text-[#FCFBF8] lg:pt-36 lg:pb-40">
+      <section className="home-hero relative overflow-hidden bg-[#080808] text-center text-[#FCFBF8]">
         <div className="grain" aria-hidden="true" />
         <p className="watermark" aria-hidden="true">
           AFRICA
@@ -51,7 +51,7 @@ export function HomePage() {
         />
 
         <motion.div
-          className="wrap relative z-10"
+          className="home-hero__frame"
           initial={reduce ? false : 'hidden'}
           animate="show"
           variants={{
@@ -59,78 +59,62 @@ export function HomePage() {
             show: { transition: { staggerChildren: reduce ? 0 : 0.07, delayChildren: 0.05 } },
           }}
         >
-          <motion.div variants={heroLines}>
-            <Eyebrow light className="mb-8">
-              {activeEdition ? `Édition ${activeEdition.year}` : 'Édition Officielle'}
-            </Eyebrow>
-          </motion.div>
+          <motion.div className="home-hero__center" variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.07 } } }}>
+            <motion.div variants={heroLines}>
+              <Eyebrow light>
+                {activeEdition ? `Édition ${activeEdition.year}` : 'Édition officielle'}
+              </Eyebrow>
+            </motion.div>
 
-          <motion.h1
-            variants={heroLines}
-            className="font-display mx-auto max-w-4xl text-[clamp(2.5rem,5.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.045em]"
-          >
-            Célébrer l’excellence créative
-            <span className="mt-1 block">
-              de la mode <em className="font-serif font-normal text-[#E2C27A]">africaine.</em>
-            </span>
-          </motion.h1>
+            <motion.h1 variants={heroLines} className="home-hero__title font-display font-semibold">
+              Célébrer l’excellence créative
+              <span className="home-hero__title-line">
+                de la mode <em className="font-serif font-normal text-[#E2C27A]">africaine.</em>
+              </span>
+            </motion.h1>
 
-          <motion.p
-            variants={heroLines}
-            className="mx-auto mt-6 max-w-xl font-display text-xl font-medium tracking-[-0.03em] text-[#FCFBF8] sm:text-2xl"
-          >
-            {activeEdition?.name || 'Africa Fashion Awards'}
-          </motion.p>
-          <motion.p variants={heroLines} className="mx-auto mt-2 max-w-2xl font-serif text-2xl text-[#E2C27A] sm:text-3xl">
-            {activeEdition?.theme || 'Héritage Sculptural & Rayonnement International'}
-          </motion.p>
+            <motion.div variants={heroLines} className="home-hero__sub">
+              <p className="home-hero__name">{activeEdition?.name || 'Africa Fashion Awards'}</p>
+              <p className="home-hero__theme font-serif text-[#E2C27A]">
+                {activeEdition?.theme || 'L’Ère des Audacieux'}
+              </p>
+              <p className="home-hero__lead">{settings?.tagline || 'La plus grande cérémonie de récompenses de la mode et de la beauté africaine.'}</p>
+              <p className="home-hero__meta">
+                <span>{activeEdition?.eventDate || '15 Novembre 2026'}</span>
+                <span className="home-hero__sep" aria-hidden="true">
+                  ·
+                </span>
+                <span>{activeEdition?.location || 'Calavi'}</span>
+              </p>
+            </motion.div>
 
-          <motion.p
-            variants={heroLines}
-            className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#FCFBF8]/85 sm:text-lg"
-          >
-            {activeEdition?.description || settings?.tagline}
-          </motion.p>
-
-          <motion.p variants={heroLines} className="mt-6 text-sm text-[#A8A39A]">
-            <span className="text-[#FCFBF8]">{activeEdition?.eventDate || 'Décembre 2026'}</span>
-            <span aria-hidden="true" className="mx-3 text-[#C6A15B]">
-              ·
-            </span>
-            <span className="text-[#FCFBF8]">{activeEdition?.location || 'Lieu officiel'}</span>
-          </motion.p>
-
-          <motion.div variants={heroLines} className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => navigate('/inscription-talents')}
-              className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-6 text-sm font-semibold text-[#080808] hover:bg-[#E2C27A]"
-            >
-              <span>Participer à l’édition</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('/a-propos')}
-              className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[#FCFBF8]/30 px-6 text-sm font-semibold text-[#FCFBF8] hover:border-[#C6A15B] hover:text-[#E2C27A]"
-            >
-              <span>Découvrir l’événement</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </motion.div>
-
-          <motion.div variants={heroLines} className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            {PILLARS.map((pill) => (
+            <motion.div variants={heroLines} className="home-hero__actions">
               <button
-                key={pill.path}
                 type="button"
-                onClick={() => navigate(pill.path)}
-                className="cursor-pointer text-sm text-[#A8A39A] hover:text-[#E2C27A]"
+                onClick={() => navigate('/inscription-talents')}
+                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#C6A15B] px-6 text-sm font-semibold text-[#080808] hover:bg-[#E2C27A]"
               >
+                <span>Participer à l’édition</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/a-propos')}
+                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full border border-[#FCFBF8]/30 px-6 text-sm font-semibold text-[#FCFBF8] hover:border-[#C6A15B] hover:text-[#E2C27A]"
+              >
+                <span>Découvrir l’événement</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </motion.div>
+          </motion.div>
+
+          <motion.nav variants={heroLines} className="home-hero__tags" aria-label="Aller plus loin">
+            {PILLARS.map((pill) => (
+              <button key={pill.path} type="button" onClick={() => navigate(pill.path)}>
                 {pill.label}
               </button>
             ))}
-          </motion.div>
+          </motion.nav>
         </motion.div>
       </section>
 
