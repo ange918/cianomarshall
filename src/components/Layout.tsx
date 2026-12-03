@@ -232,7 +232,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="overflow-hidden bg-[#F5F2EA] pt-20 pb-6 text-[#26231F]">
+      <footer className="site-footer overflow-hidden bg-[#F5F2EA] text-[#26231F]">
         <div className="wrap">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">

@@ -56,7 +56,7 @@ export function GalleryPage() {
       <section className="bg-[#171717] py-20 text-[#FCFBF8] lg:py-24">
         <div className="wrap">
           {/* Interactive Filter Controls */}
-          <div className="mb-10 flex flex-wrap gap-2">
+          <div className="chip-row">
             {GALLERY_CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
