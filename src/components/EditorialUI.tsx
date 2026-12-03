@@ -140,11 +140,13 @@ export function Reveal({
     observer.observe(el)
     window.addEventListener('scroll', nearAndShow, { passive: true })
     window.addEventListener('resize', nearAndShow)
+    const failsafe = window.setTimeout(show, 900)
     function nearAndShow() {
       if (near()) show()
     }
     return () => {
       observer.disconnect()
+      window.clearTimeout(failsafe)
       window.removeEventListener('scroll', nearAndShow)
       window.removeEventListener('resize', nearAndShow)
     }
@@ -154,7 +156,7 @@ export function Reveal({
     <motion.div
       ref={ref}
       initial={false}
-      animate={reduce || shown ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+      animate={reduce || shown ? { opacity: 1, y: 0 } : { opacity: 1, y: 20 }}
       transition={reduce || !shown ? { duration: 0 } : { duration: 0.55, delay, ease: REVEAL_EASE }}
       className={className}
     >
