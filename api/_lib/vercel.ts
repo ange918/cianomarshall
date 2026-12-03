@@ -41,6 +41,11 @@ export function resolveApiPath(url: string | undefined, query: Record<string, un
     if (text && !search.has(key)) search.set(key, text)
   }
   let path = parsed.pathname
+  const route = queryValue(source.__route) || search.get('__route') || ''
+  if (route.startsWith('/api/') && (path === '/' || path === '/api/platform' || path === '/api/platform/')) {
+    path = route.split('?')[0]
+    search.delete('__route')
+  }
   const slug = source.slug
   const slugParts = (Array.isArray(slug) ? slug : slug == null ? [] : [slug])
     .flatMap((part) => String(part).split('/'))
