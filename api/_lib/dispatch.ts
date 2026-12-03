@@ -26,6 +26,7 @@ import {
 } from './auth.js'
 import { snapshot, updateStore, withStore } from './store.js'
 import { notifyApplicant, whatsappConfigured, whatsappLogDetail, type WhatsAppResult } from './whatsapp.js'
+import { handlePublic } from './public.js'
 
 export type DispatchReq = {
   method: string
@@ -34,6 +35,7 @@ export type DispatchReq = {
   body: unknown
   cookie: string | undefined
   secure: boolean
+  contentType?: string
 }
 
 export type DispatchRes = {
@@ -373,7 +375,13 @@ export async function dispatch(req: DispatchReq): Promise<DispatchRes> {
         if (action === 'notes') {
           return json(200, { item: updated.item, statusLabel: STATUS_LABEL[updated.item.status] })
         }
-        const current = snapshot({ seq: 0, pressCapacity: 0, items: [updated.item] }).items[0]
+        const current = snapshot({
+          seq: 0,
+          pressCapacity: 0,
+          items: [updated.item],
+          submissions: [],
+          submissionSeq: 0,
+        }).items[0]
         let notice: WhatsAppResult
         try {
           notice = await notifyApplicant(current)
@@ -419,6 +427,9 @@ export async function dispatch(req: DispatchReq): Promise<DispatchRes> {
 
     return json(405, { error: 'Méthode non autorisée' }, { Allow: 'GET, PATCH' })
   }
+
+  const publicResult = await handlePublic(req)
+  if (publicResult) return publicResult
 
   if (path === '/api/accreditations' || path === '/api/admin/login' || path === '/api/admin/logout' || path === '/api/admin/session' || path === '/api/admin/settings') {
     return json(405, { error: 'Méthode non autorisée' })

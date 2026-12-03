@@ -137,11 +137,11 @@ export default function Header({ solid = false }: { solid?: boolean }) {
               Accréditation médias
             </a>
           )}
-          <button type="button" className="btn btn--gold header__cta" onClick={() => follow('#soutenir')}>
+          <button type="button" className="btn btn--gold header__cta" onClick={() => follow('/soutenir')}>
             Faire un don
             <ArrowUpRight aria-hidden="true" />
           </button>
-          <button type="button" className="btn btn--gold btn--sm header__cta-compact" onClick={() => follow('#soutenir')}>
+          <button type="button" className="btn btn--gold btn--sm header__cta-compact" onClick={() => follow('/soutenir')}>
             Don
           </button>
           <button
@@ -181,7 +181,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
                 ))}
               </div>
               <div className="drawer__foot">
-                <button type="button" className="btn btn--gold btn--lg btn--block" onClick={() => follow('#soutenir')}>
+                <button type="button" className="btn btn--gold btn--lg btn--block" onClick={() => follow('/soutenir')}>
                   Faire un don
                   <ArrowUpRight aria-hidden="true" />
                 </button>

@@ -3,5 +3,14 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/" }]
+  "rewrites": [
+    { "source": "/api/public/:rest*", "destination": "/api/platform?__route=/api/public/:rest*" },
+    { "source": "/api/contact", "destination": "/api/platform?__route=/api/contact" },
+    { "source": "/api/conferences/:rest*", "destination": "/api/platform?__route=/api/conferences/:rest*" },
+    { "source": "/api/tickets/:rest*", "destination": "/api/platform?__route=/api/tickets/:rest*" },
+    { "source": "/api/votes/status/:id", "destination": "/api/platform?__route=/api/votes/status/:id" },
+    { "source": "/api/votes/:rest*", "destination": "/api/platform?__route=/api/votes/:rest*" },
+    { "source": "/api/applications/:rest*", "destination": "/api/platform?__route=/api/applications/:rest*" },
+    { "source": "/((?!api/).*)", "destination": "/" }
+  ]
 }

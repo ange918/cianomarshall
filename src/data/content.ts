@@ -45,11 +45,11 @@ export const PARTNERS: string[] = [
 export type NavLink = { label: string; href: string }
 
 export const NAV_LINKS: NavLink[] = [
-  { label: 'L’Événement', href: '#evenement' },
-  { label: 'Thématique', href: '#thematique' },
-  { label: 'Impact', href: '#impact' },
-  { label: 'Parcours', href: '#parcours' },
-  { label: 'Soutenir', href: '#soutenir' },
+  { label: 'L’Événement', href: '/a-propos' },
+  { label: 'Catégories', href: '/categories' },
+  { label: 'Galerie', href: '/galerie' },
+  { label: 'Billetterie', href: '/billetterie' },
+  { label: 'Soutenir', href: '/soutenir' },
 ]
 
 export type Pillar = { title: string; description: string }

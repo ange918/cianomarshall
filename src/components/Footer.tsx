@@ -21,7 +21,11 @@ export default function Footer() {
 
         <nav className="footer__nav" aria-label="Navigation du pied de page">
           <span className="footer__col-title">Navigation</span>
-          {[...NAV_LINKS, { label: 'Accréditation médias', href: '/accreditation' }].map((link) => (
+          {[
+            ...NAV_LINKS,
+            { label: 'Accréditation médias', href: '/accreditation' },
+            { label: 'Solidarité', href: '/dons' },
+          ].map((link) => (
             <a
               key={link.href}
               href={link.href}
