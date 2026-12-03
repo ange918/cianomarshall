@@ -42,6 +42,10 @@ export function resolveApiPath(url: string | undefined, query: Record<string, un
   }
   let path = parsed.pathname
   const id = queryValue(source.id) || search.get('id') || ''
+  if (/^\/api\/votes\/status\/?$/.test(path)) {
+    const voteId = queryValue(source.id) || search.get('id') || ''
+    if (voteId) path = `/api/votes/status/${encodeURIComponent(voteId)}`
+  }
   if (id) {
     const encoded = encodeURIComponent(id)
     if (/\[id\]|%5Bid%5D/i.test(path)) path = path.replace(/\[id\]|%5Bid%5D/gi, encoded)
@@ -53,12 +57,22 @@ export function resolveApiPath(url: string | undefined, query: Record<string, un
 export function fromVercel(req: VercelRequest): DispatchReq {
   const resolved = resolveApiPath(req.url, req.query as Record<string, unknown> | undefined)
   const proto = String(req.headers['x-forwarded-proto'] || '')
+  const contentType = String(req.headers['content-type'] || '')
+  let body: unknown = req.body
+  if (Buffer.isBuffer(body)) {
+    body = contentType.includes('multipart/form-data') ? body.toString('latin1') : parseBody(body.toString('utf8'))
+  } else if (typeof body === 'string' && contentType.includes('multipart/form-data')) {
+    body = body
+  } else {
+    body = parseBody(body)
+  }
   return {
     method: req.method || 'GET',
     path: resolved.path,
     query: resolved.query,
-    body: parseBody(req.body),
+    body,
     cookie: req.headers.cookie,
+    contentType,
     secure: proto === 'https',
   }
 }

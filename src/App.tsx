@@ -1,94 +1,100 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { SplitText } from 'gsap/SplitText'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
-
-import Header from './components/Header'
-import HeroReveal from './components/HeroReveal'
-import TrustMarquee from './components/TrustMarquee'
-import About from './components/About'
-import Theme from './components/Theme'
-import Impact from './components/Impact'
-import Process from './components/Process'
-import Support from './components/Support'
-import Footer from './components/Footer'
+import { Layout } from './components/Layout'
 import FloatingContact from './components/FloatingContact'
-import PageCurtain from './components/PageCurtain'
-import AccreditationPage from './pages/AccreditationPage'
+import { PlatformProvider, usePlatform } from './context/PlatformContext'
+import { AboutPage, AgencyPage, LegalPage, PartnersPage } from './pages/AboutAndAgencyPages'
+import { RunwayApplicationPage, TalentApplicationPage } from './pages/ApplicationPages'
+import { CategoriesPage, PalmaresPage } from './pages/CategoriesAndPalmaresPages'
+import { GalleryPage } from './pages/GalleryPage'
+import { HomePage } from './pages/HomePage'
+import { ConferencesPage, ContactPage, NotFoundPage, TicketingPage, VotePage } from './pages/ParticipationPages'
+import { SoutenirPage } from './pages/SoutenirPage'
 import AccreditationConfirm from './pages/AccreditationConfirm'
+import AccreditationPage from './pages/AccreditationPage'
 import AccreditationStatus from './pages/AccreditationStatus'
 import SolidarityDonsPage from './pages/SolidarityDonsPage'
 import AdminApp from './pages/admin/AdminApp'
-import { initCopy } from './lib/copyReveal'
-import { setLenis, smoothScrollTo } from './lib/nav'
 import { usePathname } from './lib/router'
 
-gsap.registerPlugin(SplitText, ScrollTrigger)
+function PublicSite() {
+  const { currentPath, loading, error, data } = usePlatform()
 
-const COPY_SELECTOR = '.section__title, .section__intro'
+  if (loading && !data) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-[#080808] text-[#FCFBF8]">
+        <p className="text-sm">Chargement…</p>
+      </div>
+    )
+  }
 
-function Landing() {
-  const rootRef = useRef<HTMLElement>(null)
+  if (error && !data) {
+    return (
+      <div className="grid min-h-screen place-items-center bg-[#080808] px-6 text-center text-[#FCFBF8]">
+        <p className="max-w-md text-base">{error}</p>
+      </div>
+    )
+  }
 
-  useEffect(() => {
-    let cancelled = false
-    const splits: SplitText[] = []
-
-    const lenis = new Lenis()
-    setLenis(lenis)
-    lenis.on('scroll', ScrollTrigger.update)
-    const pumpLenis = (time: number) => lenis.raf(time * 1000)
-    gsap.ticker.add(pumpLenis)
-    gsap.ticker.lagSmoothing(0)
-
-    let self: gsap.Context
-    const ctx = gsap.context((ctxSelf) => {
-      self = ctxSelf
-    }, rootRef)
-
-    document.fonts.ready.then(() => {
-      if (cancelled || !rootRef.current) return
-      self.add(() => {
-        const root = rootRef.current!
-        root.querySelectorAll<HTMLElement>(COPY_SELECTOR).forEach((el) => {
-          splits.push(...initCopy(el))
-        })
-        root.querySelectorAll<HTMLElement>('.about__text').forEach((el) => {
-          el.setAttribute('data-copy-wrapper', 'true')
-          splits.push(...initCopy(el))
-        })
-      })
-    })
-
-    const hash = window.location.hash.replace('#', '')
-    if (hash) window.setTimeout(() => smoothScrollTo(hash), 600)
-
-    return () => {
-      cancelled = true
-      ctx.revert()
-      splits.forEach((s) => s.revert())
-      gsap.ticker.remove(pumpLenis)
-      lenis.destroy()
-      setLenis(null)
-    }
-  }, [])
+  let page
+  switch (currentPath) {
+    case '/':
+      page = <HomePage />
+      break
+    case '/a-propos':
+      page = <AboutPage />
+      break
+    case '/categories':
+      page = <CategoriesPage />
+      break
+    case '/palmares':
+      page = <PalmaresPage />
+      break
+    case '/galerie':
+      page = <GalleryPage />
+      break
+    case '/inscription-talents':
+      page = <TalentApplicationPage />
+      break
+    case '/candidature-defile':
+      page = <RunwayApplicationPage />
+      break
+    case '/conferences-panels':
+      page = <ConferencesPage />
+      break
+    case '/billetterie':
+      page = <TicketingPage />
+      break
+    case '/vote':
+      page = <VotePage />
+      break
+    case '/agence':
+      page = <AgencyPage />
+      break
+    case '/partenaires':
+      page = <PartnersPage />
+      break
+    case '/contact':
+      page = <ContactPage />
+      break
+    case '/soutenir':
+      page = <SoutenirPage />
+      break
+    case '/mentions-legales':
+      page = <LegalPage type="legal" />
+      break
+    case '/politique-confidentialite':
+      page = <LegalPage type="privacy" />
+      break
+    case '/conditions-generales':
+      page = <LegalPage type="terms" />
+      break
+    default:
+      page = <NotFoundPage />
+  }
 
   return (
     <>
-      <Header />
-      <main ref={rootRef}>
-        <HeroReveal />
-        <TrustMarquee />
-        <About />
-        <Theme />
-        <Impact />
-        <Process />
-        <Support />
-      </main>
-      <Footer />
+      <Layout>{page}</Layout>
       <FloatingContact />
-      <PageCurtain />
     </>
   )
 }
@@ -100,5 +106,9 @@ export default function App() {
   if (path.startsWith('/accreditation/statut')) return <AccreditationStatus />
   if (path.startsWith('/accreditation')) return <AccreditationPage />
   if (path === '/dons' || path === '/dons/') return <SolidarityDonsPage />
-  return <Landing />
+  return (
+    <PlatformProvider>
+      <PublicSite />
+    </PlatformProvider>
+  )
 }

@@ -1,0 +1,187 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --color-obsidian: #080808;
+  --color-anthracite: #171717;
+  --color-gold: #c6a15b;
+  --color-gold-light: #e2c27a;
+  --color-bronze: #8e6b32;
+  --color-bronze-ink: #73572a;
+  --color-ivory: #f5f2ea;
+  --color-offwhite: #fcfbf8;
+  --color-warmgray: #a8a39a;
+  --color-ink: #26231f;
+  --color-muted: #4a463f;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.25rem;
+}
+
+@layer base {
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e2c27a;
+    outline-offset: 3px;
+  }
+
+  .bg-\[\#C6A15B\]:focus-visible,
+  .bg-\[\#E2C27A\]:focus-visible {
+    outline-color: #080808;
+  }
+
+  ::selection {
+    background: #c6a15b;
+    color: #080808;
+  }
+}
+
+.wrap {
+  width: min(1184px, 100%);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    padding-inline: 32px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+.watermark {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  margin: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(120px, 21vw, 340px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: rgba(252, 251, 248, 0.055);
+  pointer-events: none;
+  user-select: none;
+  animation: watermark-drift 40s linear infinite alternate;
+}
+
+.page-hero + section,
+.home-hero + section {
+  position: relative;
+  z-index: 2;
+  margin-top: -40px;
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+}
+
+.footer-giant {
+  margin-top: 8px;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18vw;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  background:
+    linear-gradient(180deg, rgba(245, 242, 234, 0) 8%, #f5f2ea 86%),
+    url("/red-carpet.jpg") center 42% / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: contrast(1.05);
+  user-select: none;
+}
+
+@keyframes watermark-drift {
+  from {
+    transform: translateX(-56%);
+  }
+  to {
+    transform: translateX(-44%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  a {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  button:active,
+  a:active {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

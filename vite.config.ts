@@ -1,23 +1,24 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 function readBody(req: IncomingMessage) {
-  return new Promise<string>((resolve, reject) => {
-    const chunks: string[] = []
+  return new Promise<Buffer>((resolve, reject) => {
+    const chunks: Buffer[] = []
     let size = 0
     req.on('data', (chunk: Buffer | string) => {
-      const text = typeof chunk === 'string' ? chunk : chunk.toString('utf8')
-      size += text.length
-      if (size > 1_000_000) {
+      const buf = typeof chunk === 'string' ? Buffer.from(chunk) : chunk
+      size += buf.length
+      if (size > 12_000_000) {
         reject(new Error('payload'))
         req.destroy()
         return
       }
-      chunks.push(text)
+      chunks.push(buf)
     })
-    req.on('end', () => resolve(chunks.join('')))
+    req.on('end', () => resolve(Buffer.concat(chunks as unknown as Uint8Array[])))
     req.on('error', reject)
   })
 }
@@ -44,6 +45,7 @@ function apiPlugin(): Plugin {
               body: unknown
               cookie: string | undefined
               secure: boolean
+              contentType?: string
             }) => Promise<{
               status: number
               headers?: Record<string, string | string[]>
@@ -54,14 +56,18 @@ function apiPlugin(): Plugin {
           }
           const host = req.headers.host || 'localhost'
           const parsed = new URL(url, `http://${host}`)
+          const contentType = String(req.headers['content-type'] || '')
           let body: unknown = undefined
           if (req.method && !['GET', 'HEAD'].includes(req.method)) {
             const raw = await readBody(req)
-            if (raw) {
-              try {
-                body = JSON.parse(raw) as unknown
-              } catch {
-                body = {}
+            if (raw.length) {
+              if (contentType.includes('multipart/form-data')) body = raw.toString('latin1')
+              else {
+                try {
+                  body = JSON.parse(raw.toString('utf8')) as unknown
+                } catch {
+                  body = {}
+                }
               }
             }
           }
@@ -71,6 +77,7 @@ function apiPlugin(): Plugin {
             query: parsed.searchParams,
             body,
             cookie: req.headers.cookie,
+            contentType,
             secure: false,
           })
           const out = res as ServerResponse
@@ -98,7 +105,7 @@ function apiPlugin(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), apiPlugin()],
+  plugins: [react(), tailwindcss(), apiPlugin()],
   server: {
     host: '0.0.0.0',
     port: 5000,

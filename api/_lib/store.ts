@@ -2,14 +2,34 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { PRESS_CAPACITY_DEFAULT, type Accreditation } from '../../src/lib/accreditation/model.js'
 
+export type Submission = {
+  id: string
+  kind: string
+  reference: string
+  createdAt: string
+  status: string
+  payload: Record<string, string>
+}
+
 export type StoreData = {
   seq: number
   pressCapacity: number
   items: Accreditation[]
+  submissions: Submission[]
+  submissionSeq: number
 }
 
 export function emptyStore(): StoreData {
-  return { seq: 0, pressCapacity: PRESS_CAPACITY_DEFAULT, items: [] }
+  return { seq: 0, pressCapacity: PRESS_CAPACITY_DEFAULT, items: [], submissions: [], submissionSeq: 0 }
+}
+
+function normalize(data: StoreData): StoreData {
+  if (!Array.isArray(data.items)) data.items = []
+  if (typeof data.seq !== 'number') data.seq = 0
+  if (typeof data.pressCapacity !== 'number') data.pressCapacity = PRESS_CAPACITY_DEFAULT
+  if (!Array.isArray(data.submissions)) data.submissions = []
+  if (typeof data.submissionSeq !== 'number') data.submissionSeq = 0
+  return data
 }
 
 export class PersistError extends Error {
@@ -123,19 +143,19 @@ async function load(): Promise<StoreData> {
     if (redisEnv()) {
       const got = await redisCommand(['GET', REDIS_KEY])
       if (got?.result) {
-        cache = JSON.parse(got.result) as StoreData
+        cache = normalize(JSON.parse(got.result) as StoreData)
         return cache
       }
     } else if (process.env.BLOB_READ_WRITE_TOKEN) {
       const blob = await loadBlob()
       if (blob) {
-        cache = blob
+        cache = normalize(blob)
         return cache
       }
     } else {
       const file = await readFileStore()
       if (file) {
-        cache = file
+        cache = normalize(file)
         return cache
       }
     }
