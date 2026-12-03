@@ -137,7 +137,8 @@
 }
 
 #contenu .home-hero__title {
-  line-height: 0.98;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
 }
 
 @media (max-width: 639px) {
